@@ -5,45 +5,39 @@ using std::istream;
 
 namespace prog {
     Color::Color() {
-        r_ = 0;
-        g_ = 0;          //default constructor
-        b_ = 0;
     }
 
     Color::Color(const Color &other) {
-        r_ = other.r_;
-        g_ = other.g_;          //copy constructor
-        b_ = other.b_;
     }
 
     Color::Color(rgb_value red, rgb_value green, rgb_value blue) {
-        r_ = red;
-        g_ = green;                  //constructor with value assignment
-        b_ = blue;
     }
 
     rgb_value Color::red() const {
-        return r_;
+        return 0;
     }
 
     rgb_value Color::green() const {
-        return g_;                              //get functions
+        return 0;
     }
 
     rgb_value Color::blue() const {
-        return b_;
+        return 0;
     }
 
+    // TODO: remove this DUMMY variable once you have appropriate fields for representing colors.
+    rgb_value DUMMY_rgb_value = 0;
+
     rgb_value &Color::red() {
-        return r_;
+        return DUMMY_rgb_value;
     }
 
     rgb_value &Color::green() {
-        return g_;                                  //get mutable references functions
+        return DUMMY_rgb_value;
     }
 
     rgb_value &Color::blue() {
-        return b_;
+        return DUMMY_rgb_value;
     }
 }
 

@@ -7,9 +7,7 @@
 namespace prog {
     class Image {
     private:
-		int width_;
-        int height_;
-        std::vector<std::vector<Color>> data_;
+		// TODO: define private fields for image state
     
 	public:
         Image(int w, int h, const Color &fill = {255, 255, 255});

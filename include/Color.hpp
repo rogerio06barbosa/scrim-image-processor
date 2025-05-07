@@ -8,7 +8,7 @@ namespace prog {
 
     class Color {
     private:
-        rgb_value r_, g_, b_;
+        // TODO: private fields required for color representation.
 
     public:
         Color();
