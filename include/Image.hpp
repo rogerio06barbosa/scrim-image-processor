@@ -9,7 +9,7 @@ namespace prog {
     private:
 		int width_;
         int height_;
-        std::vector<Color> pixels_; //também pode ser std::vector<std::vector<Color>> o que é mais intuitivo mas menos eficiente em termos de desempenho
+        std::vector<std::vector<Color>> data_;
     
 	public:
         Image(int w, int h, const Color &fill = {255, 255, 255});
