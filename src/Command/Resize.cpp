@@ -18,9 +18,7 @@ namespace prog {
         Resize::~Resize(){}
 
         Image *Resize::apply(Image *img) {
-            Color fill_color = img->at(0, 0);  //assumir que a cor no canto superior esquerdo é a fill_color
-
-            Image *resized = new Image(w_, h_, fill_color);           //criar nova imagem com as dimensões dadas e preenche-la com a fill_color
+            Image *resized = new Image(w_, h_, img->fill_color());           //criar nova imagem com as dimensões dadas e preenche-la com a fill_color
 
             int copy_width = std::min(w_ - x_, img->width() - x_);     //comparar a area disponivel da imagem original
             int copy_height = std::min(h_ - y_, img->height() - y_);   //com a da imagem nova para não esceder os limites de nenhuma das duas

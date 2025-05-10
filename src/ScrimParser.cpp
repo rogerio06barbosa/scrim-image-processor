@@ -95,6 +95,8 @@ namespace prog {
             return new command::Resize(x, y, w, h);
         }
 
+        // TODO: implement cases for the new commands
+
         *Logger::err() << "Command not recognized: '" + command_name + "'\n";
         return nullptr;
     }
