@@ -7,7 +7,6 @@
 #include <sstream>
 
 namespace prog {
-
     namespace command {
 
         Blank::Blank(int w, int h, Color &fill) : Command("Blank"), w(w), h(h), fill(fill) {}
