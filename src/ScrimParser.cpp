@@ -7,6 +7,7 @@
 #include "Command/Save.hpp"
 #include "Command/Open.hpp"
 #include "Command/Invert.hpp"
+#include "Command/Gray_Scale.hpp"
 #include "Logger.hpp"
 
 #include <fstream>
@@ -86,6 +87,11 @@ namespace prog {
         if (command_name == "invert") {
             // Read information for Invert command
             return new command::Invert();
+        }
+
+        if (command_name == "gray_scale") {
+            // Read information for Gray_Scale command
+            return new command::Gray_Scale();
         }
 
         // TODO: implement cases for the new commands

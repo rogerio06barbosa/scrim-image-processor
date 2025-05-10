@@ -6,7 +6,7 @@
 #define INVERT_H
 
 #include "Command.hpp"
-#include "Color.hpp"
+#include "Image.hpp"
 
 namespace prog {
     namespace command {

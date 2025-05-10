@@ -18,9 +18,9 @@ namespace prog {
 
           for (int i = 0; i < x; i++){
             for (int j = 0; j < y; j++){
-              Color &pixel_color = img->at(i, j);    //obter cor do pixel de forma individual (com nested loop)
+              Color &pixel = img->at(i, j);    //obter cor do pixel de forma individual (com nested loop)
 
-              pixel_color = Color(255 - pixel_color.red(), 255 - pixel_color.green(), 255 - pixel_color.blue());    //inverter a cor do pixel
+              pixel = Color(255 - pixel.red(), 255 - pixel.green(), 255 - pixel.blue());    //inverter a cor do pixel
             }
           }
 
