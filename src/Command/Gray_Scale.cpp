@@ -9,7 +9,7 @@
 
 namespace prog {
     namespace command {
-        Gray_Scale::Gray_Scale() : Command("Gray_Scale") {}
+        Gray_Scale::Gray_Scale() : Command("to_gray_scale") {}
 
         Gray_Scale::~Gray_Scale() {}
 
