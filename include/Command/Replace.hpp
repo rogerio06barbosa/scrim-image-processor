@@ -20,7 +20,7 @@ namespace prog {
 
             Image *apply(Image *img) override;        //aplicar substituição de cores na imagem
 
-            std::string toString() const override;        //
+            std::string toString() const override;      //imprimir comando e atributos
         };
     }
 }

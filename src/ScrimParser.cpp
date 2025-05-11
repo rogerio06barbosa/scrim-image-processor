@@ -9,6 +9,8 @@
 #include "Command/Invert.hpp"
 #include "Command/Gray_Scale.hpp"
 #include "Command/Replace.hpp"
+#include "Command/Fill.hpp"
+
 #include "Command/Crop.hpp"
 #include "Command/Resize.hpp"
 #include "Command/Rotate Left.hpp"
@@ -106,11 +108,17 @@ namespace prog {
             return new command::Replace(r1, g1, b1, r2, g2, b2);
         }
 
+        if (command_name == "fill") {
+            int x, y, w, h, r, g, b;
+            input >> x >> y >> w >> h >> r >> g >> b;
+            return new command::Fill(x, y, w, h, r, g, b);
+        }
+
         if (command_name == "crop") {
             int x, y, w, h;
             input >> x >> y >> w >> h;
             return new command::Crop(x, y, w, h);
-            }
+        }
 
         if (command_name == "resize") {
             int x, y, w, h;
