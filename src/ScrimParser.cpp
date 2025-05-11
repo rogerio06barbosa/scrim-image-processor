@@ -8,7 +8,6 @@
 #include "Command/Open.hpp"
 #include "Command/Invert.hpp"
 #include "Command/Gray_Scale.hpp"
-#include "Command/Replace.hpp"
 #include "Logger.hpp"
 
 #include <fstream>
@@ -90,16 +89,9 @@ namespace prog {
             return new command::Invert();
         }
 
-        if (command_name == "to_gray_scale") {
+        if (command_name == "gray_scale") {
             // Read information for Gray_Scale command
             return new command::Gray_Scale();
-        }
-
-        if (command_name == "replace") {
-            // Read information for Replace command
-            rgb_value r1, g1, b1, r2, g2, b2;
-            input >> r1 >> g1 >> b1 >> r2 >> g2 >> b2;
-            return new command::Replace(r1, g1, b1, r2, g2, b2);
         }
 
         // TODO: implement cases for the new commands
