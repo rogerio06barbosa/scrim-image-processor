@@ -10,6 +10,7 @@ namespace prog {
 		int width_;
         int height_;
         std::vector<std::vector<Color>> data_;
+        Color fill_color_;
     
 	public:
         Image(int w, int h, const Color &fill = {255, 255, 255});
@@ -23,6 +24,8 @@ namespace prog {
         Color &at(int x, int y);
 
         const Color &at(int x, int y) const;
+
+        Color fill_color() const;
     };
 }
 #endif
