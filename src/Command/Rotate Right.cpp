@@ -15,10 +15,10 @@ namespace prog {
         RotateRight::~RotateRight(){}
 
         Image *RotateRight::apply(Image *img) {
-            Image *right_rotated = new Image(img->height(), img->width());
+            Image *right_rotated = new Image(img->height(), img->width());          //criar nova imagem com as dimensões da original trocadas
 
             for (int i = 0; i < img->height(); i++) {
-                for (int j = 0; j < img->width(); j++) {
+                for (int j = 0; j < img->width(); j++) {                                 //preencher a imagem rodada com os correspondentes pixeis da original
                     right_rotated->at(img->height()-i-1, j) = img->at(j, i);
                 }
             }
