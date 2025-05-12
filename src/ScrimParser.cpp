@@ -10,6 +10,8 @@
 #include "Command/Gray_Scale.hpp"
 #include "Command/Replace.hpp"
 #include "Command/Fill.hpp"
+#include "Command/H_Mirror.hpp"
+#include "Command/V_Mirror.hpp"
 #include "Command/Scaleup.hpp"
 #include "Command/Crop.hpp"
 #include "Command/Resize.hpp"
@@ -138,6 +140,14 @@ namespace prog {
             int x, y;
             input >> x >> y;
             return new command::Scaleup(x, y);
+        }
+
+        if (command_name == "h_mirror") {
+            return new command::Hmirror();
+        }
+
+        if (command_name == "v_mirror") {
+            return new command::Vmirror();
         }
 
         // TODO: implement cases for the new commands
