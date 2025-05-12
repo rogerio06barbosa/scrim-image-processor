@@ -10,7 +10,7 @@
 #include "Command/Gray_Scale.hpp"
 #include "Command/Replace.hpp"
 #include "Command/Fill.hpp"
-
+#include "Command/Scaleup.hpp"
 #include "Command/Crop.hpp"
 #include "Command/Resize.hpp"
 #include "Command/Rotate Left.hpp"
@@ -132,6 +132,12 @@ namespace prog {
 
         if (command_name == "rotate_right") {
             return new command::RotateRight();
+        }
+
+        if (command_name == "scaleup") {
+            int x, y;
+            input >> x >> y;
+            return new command::Scaleup(x, y);
         }
 
         // TODO: implement cases for the new commands
