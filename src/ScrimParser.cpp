@@ -18,11 +18,13 @@
 #include "Command/Rotate Left.hpp"
 #include "Command/Rotate Right.hpp"
 #include "Logger.hpp"
-
+#include "Command/Slide.hpp"
 #include <fstream>
 #include <string>
 #include <vector>
 #include <cstdlib>
+
+#include "Command/Slide.hpp"
 
 using std::ifstream;
 using std::istream;
@@ -148,6 +150,12 @@ namespace prog {
 
         if (command_name == "v_mirror") {
             return new command::Vmirror();
+        }
+
+        if (command_name == "slide") {
+            int x,y;
+            input >> x >> y;
+            return new command::Slide(x,y);
         }
 
         // TODO: implement cases for the new commands
