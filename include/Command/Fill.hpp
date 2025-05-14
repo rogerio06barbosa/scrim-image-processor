@@ -2,8 +2,8 @@
 // Created by roger06barbosa on 11/05/2025.
 //
 
-#ifndef FILL_H
-#define FILL_H
+#ifndef FILL_HPP
+#define FILL_HPP
 
 #include "Command.hpp"
 #include "Color.hpp"
@@ -26,4 +26,4 @@ namespace prog {
     }
 }
 
-#endif //FILL_H
+#endif //FILL_HPP

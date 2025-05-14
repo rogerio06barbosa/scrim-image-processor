@@ -2,8 +2,8 @@
 // Created by roger06barbosa on 10/05/2025.
 //
 
-#ifndef INVERT_H
-#define INVERT_H
+#ifndef INVERT_HPP
+#define INVERT_HPP
 
 #include "Command.hpp"
 #include "Image.hpp"
@@ -23,4 +23,4 @@ namespace prog {
     }
 }
 
-#endif //INVERT_H
+#endif //INVERT_HPP

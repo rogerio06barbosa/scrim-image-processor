@@ -2,8 +2,8 @@
 // Created by roger06barbosa on 12/05/2025.
 //
 
-#ifndef H_MIRROR_H
-#define H_MIRROR_H
+#ifndef H_MIRROR_HPP
+#define H_MIRROR_HPP
 
 #include "Command.hpp"
 #include "Color.hpp"
@@ -23,4 +23,4 @@ namespace prog {
     }
 }
 
-#endif //H_MIRROR_H
+#endif //H_MIRROR_HPP

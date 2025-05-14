@@ -2,8 +2,8 @@
 // Created by roger06barbosa on 11/05/2025.
 //
 
-#ifndef REPLACE_H
-#define REPLACE_H
+#ifndef REPLACE_HPP
+#define REPLACE_HPP
 
 #include "Command.hpp"
 #include "Color.hpp"
@@ -25,4 +25,4 @@ namespace prog {
     }
 }
 
-#endif //REPLACE_H
+#endif //REPLACE_HPP

@@ -2,8 +2,8 @@
 // Created by roger06barbosa on 10/05/2025.
 //
 
-#ifndef GRAY_SCALE_H
-#define GRAY_SCALE_H
+#ifndef GRAY_SCALE_HPP
+#define GRAY_SCALE_HPP
 
 #include "Command.hpp"
 #include "Image.hpp"
@@ -23,4 +23,4 @@ namespace prog {
     }
 }
 
-#endif //GRAY_SCALE_H
+#endif //GRAY_SCALE_HPP
