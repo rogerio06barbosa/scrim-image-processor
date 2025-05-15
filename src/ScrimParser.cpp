@@ -12,6 +12,7 @@
 #include "Command/Fill.hpp"
 #include "Command/H_Mirror.hpp"
 #include "Command/V_Mirror.hpp"
+#include "Command/Add.hpp"
 #include "Command/Scaleup.hpp"
 #include "Command/Crop.hpp"
 #include "Command/Resize.hpp"
@@ -19,12 +20,11 @@
 #include "Command/Rotate Right.hpp"
 #include "Logger.hpp"
 #include "Command/Slide.hpp"
+
 #include <fstream>
 #include <string>
 #include <vector>
 #include <cstdlib>
-
-#include "Command/Slide.hpp"
 
 using std::ifstream;
 using std::istream;
@@ -156,6 +156,13 @@ namespace prog {
             int x,y;
             input >> x >> y;
             return new command::Slide(x,y);
+        }
+
+        if (command_name == "add") {
+            string filename;
+            int r, g, b, x, y;
+            input >> filename >> r >> g >> b >> x >> y;
+            return new command::Add(filename, r, g, b, x, y);
         }
 
         // TODO: implement cases for the new commands

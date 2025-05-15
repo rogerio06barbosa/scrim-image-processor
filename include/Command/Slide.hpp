@@ -19,7 +19,6 @@ namespace prog {
 
             std::string toString() const override;
 
-
         private:
 
             int x;
