@@ -28,7 +28,7 @@ namespace prog {
                     Color pixel = img_png->at(i, j);    //obter cor do pixel de forma individual (com nested loop)
 
                     if (pixel.red() != r_ || pixel.green() != g_ || pixel.blue() != b_){
-                        if (x_ + i >= 0 && x_ + i < x_img && y_ + j >= 0 && y_ + j < y_img){
+                        if (x_ + i < x_img && y_ + j < y_img){
                             Color &pixel_img = img->at(x_ + i, y_ + j);
 
                             pixel_img = pixel;
