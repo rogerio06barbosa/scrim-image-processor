@@ -13,13 +13,14 @@
 #include "Command/H_Mirror.hpp"
 #include "Command/V_Mirror.hpp"
 #include "Command/Add.hpp"
+#include "Command/Move.hpp"
+#include "Command/Slide.hpp"
 #include "Command/Scaleup.hpp"
 #include "Command/Crop.hpp"
 #include "Command/Resize.hpp"
 #include "Command/Rotate Left.hpp"
 #include "Command/Rotate Right.hpp"
 #include "Logger.hpp"
-#include "Command/Slide.hpp"
 
 #include <fstream>
 #include <string>
@@ -163,6 +164,12 @@ namespace prog {
             int r, g, b, x, y;
             input >> filename >> r >> g >> b >> x >> y;
             return new command::Add(filename, r, g, b, x, y);
+        }
+
+        if (command_name == "move") {
+            int x, y;
+            input >> x >> y;
+            return new command::Move(x, y);
         }
 
         // TODO: implement cases for the new commands
