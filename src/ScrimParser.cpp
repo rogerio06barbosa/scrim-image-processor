@@ -20,6 +20,7 @@
 #include "Command/Resize.hpp"
 #include "Command/Rotate Left.hpp"
 #include "Command/Rotate Right.hpp"
+#include "Command/Chain.hpp"
 #include "Logger.hpp"
 
 #include <fstream>
@@ -172,7 +173,17 @@ namespace prog {
             return new command::Move(x, y);
         }
 
-        // TODO: implement cases for the new commands
+        if (command_name == "chain") {
+            vector<string> filenames;
+            string filename;
+
+            while (input >> filename && filename != "end") {
+                filenames.push_back(filename);                    //adicionar o nome dos ficheiros ao vector até encontrar "end"
+            }
+
+
+            return new command::Chain(filenames);           //constructor da classe chain (mainScrimProcessedFiles = {}, porque este é o mainScrim)
+        }
 
         *Logger::err() << "Command not recognized: '" + command_name + "'\n";
         return nullptr;
