@@ -37,6 +37,7 @@ namespace prog {
                 }
             }
 
+            delete img_png;
             return img;
         }
 
