@@ -13,11 +13,11 @@ namespace prog {
     namespace command {
         class Chain : public Command {
         private:
-            vector<string> files_;      //vector que guarda o nome dos .scrim que vão ser aplicados
-            vector<string> processedFiles_;  //vector que guarda o nome dos .scrim já aplicados (para impedir loops)
+            vector<string> files_;          //vector que guarda o nome dos .scrim que vão ser aplicados
+            static vector<string> processedFiles_;      //vector que guarda o nome dos .scrim já aplicados (para impedir loops)
 
         public:
-            Chain(vector<string>& files, const vector<string>& mainScrimProcessedFiles = {});
+            Chain(vector<string>& files);
 
             ~Chain();
 

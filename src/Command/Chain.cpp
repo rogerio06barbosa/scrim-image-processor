@@ -12,13 +12,14 @@ using namespace std;
 namespace prog {
     namespace command {
 
-        Chain::Chain(vector<string>& files, const vector<string>& processedFiles) : Command("chain")
+        Chain::Chain(vector<string>& files) : Command("chain")
         {
             files_ = files;                          //guardar nome dos ficheiros nesta chain (a ser aplicados)
-            processedFiles_ = processedFiles;                  //obter o nome dos .scrim já aplicados pelo .scrim que está a aplicar este (para impedir repetições)
         }
 
         Chain::~Chain() {}
+
+        vector<string> Chain::processedFiles_;        //obter o nome dos .scrim já aplicados pelo .scrim que está a aplicar este (para impedir repetições)
 
         Image* Chain::apply(Image* img)
         {
@@ -37,18 +38,23 @@ namespace prog {
                     continue;
                 }
 
-                processedFiles_.push_back(filename);                 //adcicionar nome do ficheiro ao vector de ficheiros já processados
+                processedFiles_.push_back(filename);                 //adicionar nome do ficheiro ao vector de ficheiros já processados
 
                 ScrimParser parser;
                 Scrim* scrim = parser.parseScrim(filename);              //criar objeto scrim com os comandos do ficheiro
 
                 for (Command* cmd : scrim->getCommands()) {
                     const string& name = cmd->name();
-                    if (name != "Blank" && name != "Open" && name != "Save") {
-                        cmd->apply(img);                                                                      //iterar sobre os comandos do ficheiro e aplicá-los à imagem
-                        cout << name;
+
+                    if (name == "Chain") {              //processar os comandos do ficheiro associados à chain recursivamente
+                        img = cmd->apply(img);          //atualizar a img
                     }
+                    else if (name != "Blank" && name != "Open" && name != "Save") {
+                        cmd->apply(img);                                  //iterar sobre os comandos do ficheiro e aplicá-los à imagem
+                    }
+
                 }
+                processedFiles_.pop_back();      //remove o file após este ser processado
                 delete scrim;             //apagar scrim
             }
             return img;
